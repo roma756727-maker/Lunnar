@@ -1,0 +1,14 @@
+name: unzip
+on: push
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          [ -f LunarDozor_Cloud.zip ] || exit 0
+          unzip -o LunarDozor_Cloud.zip && rm LunarDozor_Cloud.zip
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -m unzip && git push
